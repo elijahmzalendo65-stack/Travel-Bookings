@@ -1,12 +1,10 @@
 import { Bell, Menu, Search } from "lucide-react";
-
 interface HeaderProps {
     title: string;
     onMenuClick: () => void;
     searchValue: string;
     onSearchChange: (value: string) => void;
 }
-
 export default function Header({
     title,
     onMenuClick,
@@ -23,13 +21,11 @@ export default function Header({
                 >
                     <Menu size={22} />
                 </button>
-
                 <div>
                 <h2 className="text-lg font-bold text-slate-900 sm:text-xl"> {title}</h2>
                 <p className="hidden text-xs text-slate-500 sm:block">Welcome to your travel Dashboard.</p>
             </div>
             </div>
-
             <div className="flex items-center gap-2 sm:gap-4">
                 <div className="relative hidden md:block">
                     <Search
@@ -43,14 +39,12 @@ export default function Header({
                     className="w-48 rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none focus:border" 
                     />
                 </div>
-
                 <button
                 aria-label="Notifications"
                 className="relative rounded-xl border border-slate-200 p-2.5 text-slate-200 hover:bg-slate-50"
                 >
                     <Bell size={19} />
                 </button>
-
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emaerald">
                     SK
                 </div>

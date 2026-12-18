@@ -1,5 +1,4 @@
 export type BookingsStatus = "Pending" | "Confirmed" | "Cancelled";
-
 export interface Destination {
     id: string;
     name: string;
@@ -7,7 +6,6 @@ export interface Destination {
     description: string;
     image: string;
 }
-
 export interface TravelPackage {
     id: string;
     destinationId: string;
@@ -17,7 +15,6 @@ export interface TravelPackage {
     price: string;
     availableSeats: string;
 }
-
 export interface Booking {
     id: string;
     bookingReference: string;
@@ -33,7 +30,6 @@ export interface Booking {
     status: BookingsStatus;
     createAt: string;
 }
-
 export type BookingInput = Omit<Booking,
 "id" | "bookingReference" | "destinationName" | "packageName" | "status" | "createAt"
 >;

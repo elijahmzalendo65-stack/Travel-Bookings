@@ -1,5 +1,4 @@
 import type { Destination } from "../types";
-
 export const destinations: Destination[] = [
     {
         id: "d1",
@@ -9,7 +8,6 @@ export const destinations: Destination[] = [
         image: "https.//images.unspalsh.com/photo-1516426112078-c23e76319801?w=900",
      
     },
-
     {
         id: "d2",
         name: "Diani Beach",
@@ -17,8 +15,6 @@ export const destinations: Destination[] = [
         description: "Experience  Kenya's iconic wildlife and breathtaking savannah",
         image: "https.//images.unspalsh.com/photo-1500375592092-40eb2168fd21?w=900",
     },
-
-
     {
         id: "d3",
         name: "Amboseli",
@@ -26,7 +22,6 @@ export const destinations: Destination[] = [
         description: "Enjoy incredible views of elephants and Mount Kilimanjaro",
         image: "https.//images.unspalsh.com/photo-1516026672322-bc52d61q55d5?w=900",
     },
-
     {
         id: "d4",
         name: "Lake Naivasha",
@@ -34,7 +29,6 @@ export const destinations: Destination[] = [
         description: "Discover beautiful lake scenery and peaceful nature escapes.",
         image: "https.//images.unspalsh.com/photo-1470770841072-f978cf4d019e?w=900",
     },
-
     {
         id: "d5",
         name: "Mount Kenya",
@@ -42,7 +36,6 @@ export const destinations: Destination[] = [
         description: "Explore scenic mountain landscapees and outdoor adventures.",
         image: "https.//images.unspalsh.com/photo-1464822759023-fed622ff2c3b?w=900",
     },
-
     {
         id: "d6",
         name: "Nairobi National Park",

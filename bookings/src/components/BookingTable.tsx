@@ -2,27 +2,23 @@ import { Eye, Trash2 } from "lucide-react";
 import type { Booking, BookingsStatus } from "../types";
 import { formatCurrency } from "../utils/currency";
 import { formatDate } from "../utils/date";
-
 interface BookingTableProps {
     bookings: Booking[];
     onStatusChange: (id: string, status: BookingsStatus) => void;
     onDelete: (id: string) => void;
 }
-
 function StatusBadge({ status }: { status: BookingsStatus }) {
     const styles: Record<BookingsStatus, string> = {
         Pending: "bg-amber-50 text-amber-700",
         Confirmed: "bg-emerald-50 text-emerald-700",
         Cancelled: "bg-red-50 text-red-700",
     };
-
     return (
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${styles[status]}`}>
             {status}
         </span>
     );
 }
-
 export default function BookingTable({
     bookings,
     onStatusChange,
@@ -36,7 +32,6 @@ export default function BookingTable({
             </div>
         );
     }
-
     return (
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
             <table className="w-full min-w-[1050px] text-left text-sm">
@@ -52,7 +47,6 @@ export default function BookingTable({
                         <th className="px-5 py-4">Actions</th>
                     </tr>
                 </thead>
-
                 <tbody className="divide-y divide-slate-100">
                     {bookings.map((booking) => (
                         <tr key={booking.id} className="hover:bg-slate-50">
@@ -62,24 +56,19 @@ export default function BookingTable({
                                 <p className="font-semibold text-slate-800"> {booking.customerName}</p>
                                 <p className="text-xs text-slate-500"> {booking.email}</p>
                             </td>
-
                             <td className="px-5 py-4">
                                 <p className="font-medium text-slate-800"> {booking.destinationName}</p>
                                 <p className="text-xs text-slate-500"> {booking.packageName} </p>
                             </td>
-
                             <td className="px-5 py-4 text-slate-600">
                                 {formatDate(booking.travelDate)}
                             </td>
-
                             <td className="px-5 py-4 text-slate600">
                                 {booking.travellers}
-                            </td>
-                            
+                            </td>                            
                             <td className="px-5 py-4 font-semibold text-slate-800">
                                 {formatCurrency(booking.totalPrice)}
                             </td>
-
                             <td className="px-4 py-5">
                                 <div className="flex items-center gap-2">
                                     <StatusBadge status={booking.status} />
@@ -92,7 +81,6 @@ export default function BookingTable({
                                         <option value="Confirmed">Confirmed</option>
                                         <option value="Cancelled">Cancelled</option>
                                     </select>
-
                                     <button 
                                     title="View booking"
                                     onClick={() => window.alert('Booking: $ {booking.bookingReference} \nCustomer: ${booking.customerName} \nPhone: ${booking.phone}')}
@@ -100,7 +88,6 @@ export default function BookingTable({
                                     >
                                         <Eye size={15}/>
                                     </button>
-
                                     <button
                                         title="Delete booking"
                                         onClick={() => {

@@ -1,12 +1,10 @@
 import { Search } from "lucide-react";
-
 interface BookingFiltersProps {
     search: string;
     setSearch: (value: string) => void;
     status: string;
     setStatus: (value: string) => void;
 }
-
 export default function BookingFilters({
     search,
     setSearch,
@@ -26,7 +24,6 @@ export default function BookingFilters({
                 placeholder="Search by name, reference or destination..."
                 />
             </div>
-
             <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}

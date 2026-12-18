@@ -1,11 +1,9 @@
 import {MapPin} from "lucide-react";
 import type { Destination } from "../types";
-
 interface DestinationCardProps {
     destination: Destination;
     onExplore: () => void;
 }
-
 export default function DestinationCard({
     destination,
     onExplore,
@@ -23,13 +21,11 @@ export default function DestinationCard({
                 Kenya
                 </span>
             </div>
-
             <div className="p-5">
                 <div className="flex items-center gap-1.5 text-xs text-emerald-700">
                     <MapPin size={14} />
                     {destination.county}
                 </div>
-
                 <h3 className="mt-2 text-lg font-bold text-slate-900">{destination.name}</h3>
                 <p className="mt-2 min-h-12 text-sm leading-6 text-slate-500">{destination.description}</p>
                 <button

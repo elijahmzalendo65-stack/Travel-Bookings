@@ -3,14 +3,12 @@ import { CalendarDays, User, X } from "lucide-react";
 import type { BookingInput, TravelPackage } from "../types";
 import { formatCurrency } from "../utils/currency";
 import { getLocalDate } from "../utils/date";
-
 interface BookingFormProps {
     travelPackage: TravelPackage;
     destinationName: string;
     onClose: () => void;
     onSubmit: (input: BookingInput) => void;
 }
-
 export default function BookingForm({
     travelPackage,
     destinationName,
@@ -24,46 +22,37 @@ export default function BookingForm({
         travelDate: "",
         travellers: 1,
     });
-
     const [error, setError] = useState("");
     const total = Number(travelPackage.price) * form.travellers;
-
     function handleSubmit(event: React.FormEvent<HTMLElement>) {
         event.preventDefault();
         setError("");
-
         if (!form.customerName.trim() || !form.email.trim() || !form.phone.trim()) {
             setError("Please complete all customer details.");
             return;
         }
-
         if (!/^\S+@\S+\.\S+$/.test(form.email)) {
             setError("Please enter a valid email.");
             return;
         }
-
         if (!/^[0-9+\s()-]{7, 20}}$/.test(form.phone)) {
             setError("Please enter a valid phone number.");
             return;
         }
-
         if (!form.travelDate || form.travelDate < getLocalDate()) {
             setError("Please select today or a future travel date.");
             return;
         }
-
         if (form.travellers < 1 || form.travellers > Number(travelPackage.availableSeats)) {
             setError(`You can book between 1 and ${Number(travelPackage.availableSeats)} travellers.`);
             return;
         }
-
         onSubmit({
             ...form,
             packageId: travelPackage.id,
             totalPrice: total,
         });
     }
-
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4">
             <div className="my-auto w-full max-w-xl rounded-2xl bg-white shadow-2xl">
@@ -74,7 +63,6 @@ export default function BookingForm({
                             {destinationName} - {travelPackage.title}
                         </p>
                     </div>
-
                     <button
                     onClick={onClose}
                     aria-label="Close booking form"
@@ -83,7 +71,6 @@ export default function BookingForm({
                         <X size={21}/>
                     </button>
                </div>
-
                <form 
                onSubmit={handleSubmit}
                className="space-y-5 p-5 sm:p-6"
@@ -93,7 +80,6 @@ export default function BookingForm({
                         {travelPackage.duration} . {formatCurrency(Number(travelPackage.price))} per Person
                     </p>
                 </div>
- 
                 <div>
                     <label className="form-label">Full name </label>
                     <input 
@@ -103,7 +89,6 @@ export default function BookingForm({
                     className="from-input"
                     />
                 </div>
-
                 <div className="grid gap-4 sm:grip-cols-2">
                     <div>
                         <label className="form-label">Email address</label>
@@ -116,7 +101,6 @@ export default function BookingForm({
                         className="form-input" 
                         />
                     </div>
-
                     <div>
                         <label className="form-label">Phone number</label>
                         <input 
@@ -129,7 +113,6 @@ export default function BookingForm({
                         />
                     </div>
                 </div>
-
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                         <label className="form-label">
@@ -147,7 +130,6 @@ export default function BookingForm({
                         className="form-input"
                         />
                     </div>
-
                     <div>
                         <label className="form-label">
                             <span className="flex items-center gap-2">
@@ -169,7 +151,6 @@ export default function BookingForm({
                         />
                     </div>
                 </div>
-
                 <div className="flex items-center justify-between rounded-xl border border-slate-200 p-4">
                     <div>
                         <p className="text-sm text-slate-500">Estimated total</p>
@@ -177,7 +158,6 @@ export default function BookingForm({
                     </div>
                     <p className="text-xl font-bold text-emerald-700">{formatCurrency(total)}</p>
                 </div>
-
                 {error&& (
                     <p 
                     role="alert"
